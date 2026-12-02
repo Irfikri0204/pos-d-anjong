@@ -1,0 +1,145 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    body {
+        @apply text-slate-800;
+    }
+
+    /* Isi grid boleh menyempit; tabel lebar digulir di dalam card, bukan melebarkan halaman. */
+    main .grid > * {
+        min-width: 0;
+    }
+
+    /* Cetak halaman (detail pembelian, kartu stok, dll.): sembunyikan navigasi. */
+    @media print {
+        aside,
+        header.sticky,
+        #toasts {
+            display: none !important;
+        }
+
+        body {
+            @apply bg-white;
+        }
+
+        main {
+            padding: 0 !important;
+        }
+
+        .card {
+            @apply shadow-none;
+            break-inside: avoid;
+        }
+    }
+}
+
+@layer components {
+    /* Card */
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+    }
+
+    .card-header {
+        @apply flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4;
+    }
+
+    .card-title {
+        @apply text-base font-semibold text-slate-800;
+    }
+
+    .card-body {
+        @apply p-5;
+    }
+
+    /* Tombol */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition
+            focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+    }
+
+    .btn-secondary {
+        @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:ring-primary-500;
+    }
+
+    .btn-danger {
+        @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+    }
+
+    .btn-success {
+        @apply btn bg-green-600 text-white hover:bg-green-700 focus:ring-green-500;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    /* Form */
+    .form-label {
+        @apply mb-1 block text-sm font-medium text-slate-700;
+    }
+
+    .form-input {
+        @apply block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-primary-500 focus:ring-primary-500;
+    }
+
+    /* Ruang untuk panah dropdown agar teks tidak tertimpa. */
+    select.form-input {
+        padding-right: 2.25rem;
+    }
+
+    .form-error {
+        @apply mt-1 text-sm text-red-600;
+    }
+
+    /* Tabel */
+    .table {
+        @apply min-w-full divide-y divide-slate-200 text-sm;
+    }
+
+    .table thead th {
+        @apply bg-primary-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-primary-900;
+    }
+
+    /* Judul kolom mengikuti perataan isinya (aturan di atas lebih spesifik dari utility text-right). */
+    .table thead th.text-right {
+        text-align: right;
+    }
+
+    .table thead th.text-center {
+        text-align: center;
+    }
+
+    .table tbody tr {
+        @apply even:bg-slate-50/60 hover:bg-primary-50/50;
+    }
+
+    .table tbody td {
+        @apply px-4 py-3 text-slate-700;
+    }
+
+    /* Badge */
+    .badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+
+    .badge-success { @apply badge bg-green-100 text-green-700; }
+    .badge-warning { @apply badge bg-amber-100 text-amber-700; }
+    .badge-danger  { @apply badge bg-red-100 text-red-700; }
+    .badge-info    { @apply badge bg-primary-100 text-primary-700; }
+    .badge-muted   { @apply badge bg-slate-100 text-slate-600; }
+}
